@@ -67,7 +67,6 @@ npm install --legacy-peer-deps --no-audit --no-fund
 | | `dsmlLeakContinue-20261204` | 正文尾部残留 DSML / `</invoke>` 控制标记时按未完成续写 |
 | **dsh-connect-trae** | `soloClientIdFallback-20261204` | 国内 SOLO 账号刷新令牌时自动切换 OAuth clientId（原写死桌面版，被拒 10101） |
 | **dsh-connect-trae** | `webLoginCard-20261204` | 账号面板新增「网页登录」：在 DSH 浏览器打开 Trae 登录页，页面内完成 GetRefreshToken→ExchangeToken，登录后自动导入账号池 |
-| **dsh-connect-workbuddy** | `deviceRandomAll-20261204` | 设备头设置新增「全部随机生成」：一次给当前区每个账号生成独立 machineId/sessionId，避免多账号签到被判同机 |
 | **dsh-wechat** | — | 原版（无本地补丁） |
 | **dsh-tool-compact-context** | — | 新增插件：`compact_context` 工具 |
 
