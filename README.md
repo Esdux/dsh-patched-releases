@@ -64,6 +64,7 @@ npm install --legacy-peer-deps --no-audit --no-fund
 | | `subagentAttemptLimit-20261126` | 补折子代理尝试上限放宽到 3 |
 | | `backfillProviderFix-20261126` | 补折路由显式指定 spawn 后端 |
 | **dsh-client-auto-continue** | `refusalTemplateRetry-20261122` | 模板兜底句自动重试 |
+| | `dsmlLeakContinue-20261204` | 正文尾部残留 DSML / `</invoke>` 控制标记时按未完成续写 |
 | **dsh-connect-trae** | — | 原版（无本地补丁） |
 | **dsh-wechat** | — | 原版（无本地补丁） |
 | **dsh-tool-compact-context** | — | 新增插件：`compact_context` 工具 |
