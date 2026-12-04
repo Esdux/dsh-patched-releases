@@ -8,3 +8,4 @@ d1c22c8c4e687c61610dcb8b57801c60ee431c17fd8e316dd234237f0fd9b899 *dsh-unlag-1.17
 6228aa22aba5bb2abbc7e27fefe7f85bd6a6da6485fc22d97ad69fcea696cf3c *dsh-wechat-0.16.3.tgz
 0acde87db261769c24a84bdb3ddcaf6b7be2daf005f3f4ace1988e928b188b87 *dsh-connect-trae-4.18.5.tgz
 0acde87db261769c24a84bdb3ddcaf6b7be2daf005f3f4ace1988e928b188b87 *dsh-connect-trae-4.18.5-r3.tgz
+698ed6a2272d921557e02103a9f55f89b52bd5ac9b83d79dc9614a3bb79e8ca1 *dsh-connect-trae-4.18.5-r4.tgz
