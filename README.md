@@ -13,3 +13,5 @@
 ## 校验
 
 ```bash
+
+> trae 全部补丁的逐版本改动、验证方式与提交对应关系见 [docs/dsh-connect-trae-changelog.md](docs/dsh-connect-trae-changelog.md)。
