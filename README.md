@@ -1,17 +1,25 @@
-| | `subagentAttemptLimit-20261126` | 补折子代理尝试上限放宽到 3 |
-| | `backfillProviderFix-20261126` | 补折路由显式指定 spawn 后端 |
-| **dsh-client-auto-continue** | `refusalTemplateRetry-20261122` | 模板兜底句自动重试 |
-| | `dsmlLeakContinue-20261204` | 正文尾部残留 DSML / `</invoke>` 控制标记时按未完成续写 |
-| **dsh-connect-trae** 4.19.10-r5 | `officialAuth-20261205` + `checkinBusyRetry-20261205` | 基于上游 4.19.10：网页登录改走 **Trae 官方 OAuth2 + PKCE 授权流程**（与 Trae 客户端相同）——点击生成官方授权链接，任意浏览器打开登录后经本机 127.0.0.1 回调自动导入账号，不再需要 DSH 浏览器 / CDP / localStorage 取 token；保留每账号独立签到设备号与账号池签到状态修复；**签到按钮遇 9074 忙时自动换设备号重试 2 次（5 秒间隔），且每次点击递增 round 生成全新设备号（避免同号当天一直 9074）** |
-| | `perAccountCheckinUi-20261205` | 配合上游 `pool.perAccountCheckinDevice`：开关打开后不再把一个账号的「本设备今日已用」扩散到整个账号池，其余账号恢复可签到 |
-| | （上游自带，无需补丁） | solo clientId 分叉修复上游 3.1.0 已含；签到设备号用上游 `pool.perAccountCheckinDevice`（账号池设置里打开，16 位纯数字设备号，issue #106 实测有效），本地 deviceProfileCard 补丁不再携带 |
-| **dsh-wechat** | — | 原版（无本地补丁） |
-| **dsh-tool-compact-context** | — | 新增插件：`compact_context` 工具 |
+# dsh-patched-releases
+
+DSH Desktop 插件的本地补丁分发。每个包按 `npm pack` 打成 tarball 放在 `dist/`，profile 的 `package.json` 用 raw URL 直接引用，不走市场更新（市场操作会清空 `~/.dsh/patches/`，是历次故障根因）。
+
+## 补丁一览
+
+| 包 | 补丁标记 | 说明 |
+|---|---|---|
+| **dsh-codearts** 1.4.8-r2 | `creditExhaust-20261121` / `queueRotate-20261121` / `softRateRotate-20261121` / `providerSelfHeal-20261121` / `catalogCache-20261122` / `catalogWarmup-20261121` / `shimSecretPersist-20261121` / `keepalive-20261121` / `oversizeGuard-20261121` / `contextOverflowProbe-20261123` / `contextOverflowCode-20261123` / `localOverflowProbe-20261123` / `explicitWindowWins-20261123` / `imagePruneOrder-20261121` / `upstreamCauseDiag-20261205` | 积分耗尽立即禁用账号；队列 / 拒答 / 软限流自动换号；provider 自愈与目录缓存；上下文溢出探针；**新增：`fetch failed` 类错误补出 `err.cause` 链（code / syscall / hostname），可区分 RST / 超时 / DNS / 证书** |
+| **dsh-gokifu-compact** 1.19.1 | `tokenMeterHeader-20261123` / `realUsagePressure-20261127` / `stalePressureFix-20261126` / `softPressureNudge-20261126` / `nudgeCompact-20261126` / `emptySummaryGuard-20261126` / `deferredCompact-20261127` / `subagentProviderProbe-20261126` / `subagentAttemptLimit-20261126` / `backfillProviderFix-20261126` | 上下文压力按真实 usage 计算；空摘要守卫；子代理路由与尝试上限；阈值处注入提醒模型自行调用 `compact_context` 静默压缩 |
+| **dsh-unlag** 1.17.10 | `unlagRefresh-20261120` | 刷新按钮重建页面 |
+| **dsh-client-auto-continue** 0.20.2 | `refusalTemplateRetry-20261122` / `dsmlLeakContinue-20261204` | 模板兜底句自动重试；正文尾部残留 DSML / `</invoke>` 控制标记时按未完成续写 |
+| **dsh-connect-trae** 4.19.10-r5 | `officialAuth-20261205` / `checkinBusyRetry-20261205` / `perAccountCheckinUi-20261205` | 网页登录走 Trae 官方 OAuth2 + PKCE（生成授权链接，任意浏览器登录后经 127.0.0.1 回调导入账号，不再依赖 DSH 浏览器 / CDP）；签到遇 9074 忙时自动换设备号重试；开关打开后不再把一个账号的「本设备今日已用」扩散到整池 |
+| **dsh-wechat** 0.16.3 | — | 原版（无本地补丁） |
+| **dsh-tool-compact-context** 0.1.1 | — | 新增插件：`compact_context` 工具 |
 
 \* 标 * 的在 upstream chunk 文件中
 
 ## 校验
 
 ```bash
+sha256sum -c SHA256SUMS.txt
+```
 
 > trae 全部补丁的逐版本改动、验证方式与提交对应关系见 [docs/dsh-connect-trae-changelog.md](docs/dsh-connect-trae-changelog.md)。
