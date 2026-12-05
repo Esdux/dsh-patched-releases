@@ -11,6 +11,7 @@ DSH Desktop 插件的本地补丁分发。每个包按 `npm pack` 打成 tarball
 | **dsh-unlag** 1.17.10 | `unlagRefresh-20261120` | 刷新按钮重建页面 |
 | **dsh-client-auto-continue** 0.20.2 | `refusalTemplateRetry-20261122` / `dsmlLeakContinue-20261204` | 模板兜底句自动重试；正文尾部残留 DSML / `</invoke>` 控制标记时按未完成续写 |
 | **dsh-connect-trae** 4.19.10-r5 | `officialAuth-20261205` / `checkinBusyRetry-20261205` / `perAccountCheckinUi-20261205` | 网页登录走 Trae 官方 OAuth2 + PKCE（生成授权链接，任意浏览器登录后经 127.0.0.1 回调导入账号，不再依赖 DSH 浏览器 / CDP）；签到遇 9074 忙时自动换设备号重试；开关打开后不再把一个账号的「本设备今日已用」扩散到整池 |
+| **dsh-mobile-use** 1.4.40-r2 | `mobileUseBackoff-20261206` | 设备掉线后不再固定 120 ms 无限重连：spawn 前先 `adb devices` 预检，设备不在就只挂低频探针；连续失败按 120/120/1s/2s/4s/8s/16s/30s 退避；收到首帧或录满正常退出即清零。修掉掉线设备每秒 5～8 次 fork adb+ffmpeg、整机 CPU 打到 50% 的问题 |
 | **dsh-wechat** 0.16.3 | — | 原版（无本地补丁） |
 | **dsh-tool-compact-context** 0.1.1 | — | 新增插件：`compact_context` 工具 |
 
