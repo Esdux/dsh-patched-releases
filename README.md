@@ -12,6 +12,7 @@ DSH Desktop 插件的本地补丁分发。每个包按 `npm pack` 打成 tarball
 | **dsh-client-auto-continue** 0.20.2 | `refusalTemplateRetry-20261122` / `dsmlLeakContinue-20261204` | 模板兜底句自动重试；正文尾部残留 DSML / `</invoke>` 控制标记时按未完成续写 |
 | **dsh-connect-trae** 4.19.10-r6 | `officialAuth-20261205` / `checkinBusyRetry-20261205` / `perAccountCheckinUi-20261205` / `pollBackoff-20261206` | 网页登录走 Trae 官方 OAuth2 + PKCE；签到遇 9074 忙时自动换设备号重试；开关打开后不再扩散「本设备今日已用」；**自动签到改为自适应调度（有待签最快 60s，当日签完/设备封禁降到 1h 兜底并直接把下次尝试排到次日 0 点），不再每 30s 重复请求已签完账号** |
 | **dsh-mobile-use** 1.4.40-r2 | `mobileUseBackoff-20261206` | 设备掉线后不再固定 120 ms 无限重连：spawn 前先 `adb devices` 预检，设备不在就只挂低频探针；连续失败按 120/120/1s/2s/4s/8s/16s/30s 退避；收到首帧或录满正常退出即清零。修掉掉线设备每秒 5～8 次 fork adb+ffmpeg、整机 CPU 打到 50% 的问题 |
+| **dsh-our-free-model** 2.8.2-r1 | `pollBackoff-20261206` | magpie 模型目录轮询由 15s 放宽到 60s：engine ready 时每 15s 会真发一次 GET /v1/models（240 次/小时），对本地 loopback gateway 是净浪费；目录更新延迟 1 分钟无感知 |
 | **dsh-wechat** 0.16.3 | — | 原版（无本地补丁） |
 | **dsh-tool-compact-context** 0.1.1 | — | 新增插件：`compact_context` 工具 |
 
