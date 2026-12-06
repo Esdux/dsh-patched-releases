@@ -131,3 +131,22 @@ $b = [IO.File]::ReadAllBytes("dist/dsh-connect-trae-4.19.10-r5.tgz")
 - 9074 是上游活动限流，不能保证 100% 一次成功；r5 通过每次点击换新设备号尽量规避「同号当天一直拒」。
 - 官方 OAuth 回调绑定本机 `127.0.0.1` 随机端口，登录期间不能关闭 DSH。
 - 设备号由真实 machineId 派生，不随机存储；跨机器不会碰撞。
+
+## 4.19.10-r6（2026-12-06）
+
+标记：`pollBackoff-20261206`
+
+**问题**：`foldCheckin` 在 `failures=0` 时把 `retryAt` 设为 `now + 30s`，外层又是 `setInterval(tick, 3e4)`，
+导致一天签完之后仍每 30 秒调用一次签到接口（对内是重复请求，对外是无谓轮询）。
+
+**改动**（`lib/index.js`，5 处）：
+
+1. 新增 `nextCheckinDayStart(now)`：下一个本地签到日 0 点。
+2. `tick` 内本轮无失败时把 `retryAt` 直接排到次日 0 点（+0–10 分钟抖动），跨天前不再碰上游。
+3. `createAutoCheckin` 新增 `idleToday()`：开关关 / 设备封禁 / 已排到次日 都视为今天无事。
+4. 外层 `setInterval` → 递归 `setTimeout`：有待签最快 60s，今天无事降到 1h 兜底，`unref()`。
+5. `loader/volatile-update` 里 `automaticCheckin.wake()` 立刻唤醒（账号/设置变更时恢复）。
+
+**验证**：`node --check` 通过；对真实代码切片跑四场景单测（all-claimed 排次日且 idle；has-failed 保持短重试；disabled 完全不跑；no-accounts 排次日）。
+
+**产物**：`dist/dsh-connect-trae-4.19.10-r6.tgz`，sha256 `99da167e75c1c16e38738e9201fe24063bf2617517394566063e3b79fe1e6aee`。
