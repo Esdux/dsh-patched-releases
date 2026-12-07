@@ -15,6 +15,7 @@ DSH Desktop 插件的本地补丁分发。每个包按 `npm pack` 打成 tarball
 | **dsh-our-free-model** 2.8.2-r1 | `pollBackoff-20261206` | magpie 模型目录轮询由 15s 放宽到 60s：engine ready 时每 15s 会真发一次 GET /v1/models（240 次/小时），对本地 loopback gateway 是净浪费；目录更新延迟 1 分钟无感知 |
 | **dsh-wechat** 0.16.3 | — | 原版（无本地补丁） |
 | **dsh-tool-compact-context** 0.1.1 | — | 新增插件：`compact_context` 工具 |
+| **@dmh2002/dsh-connect-qoder** 1.27.1-r1 | `queuedRetry3-20261207` | 真排队（含 `queueCount>0`）最多等 3 轮；`serviceAvailable:false` 且队列空时保留上游快速失败，不空等 |
 
 \* 标 * 的在 upstream chunk 文件中
 
