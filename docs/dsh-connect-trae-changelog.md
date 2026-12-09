@@ -1,4 +1,4 @@
-# dsh-connect-trae 补丁改动追溯（2026-12-04 ~ 2026-12-05）
+# dsh-connect-trae 补丁改动追溯（2026-12-04 ~ 2026-12-09）
 
 本文件记录本仓库维护的 `dsh-connect-trae` 全部本地补丁：每个版本的基线、改动点、涉及文件、验证方式与对应提交。所有 tarball 位于 `dist/`，SHA256 见 `SHA256SUMS.txt`。
 
@@ -13,6 +13,7 @@
 | 4.19.10-r3 | 4.19.10 | 网页登录改走 Trae 官方 OAuth2 + PKCE（本机 127.0.0.1 回调自动导入） | f23fb8d / 62b5845 |
 | 4.19.10-r4 | 4.19.10 | 签到遇 9074 自动换设备号重试 | 4e241c1 |
 | 4.19.10-r5 | 4.19.10 | 手动签到每次点击递增 round，生成全新设备号 | 8254115 |
+| 4.19.10-r7 | 4.19.10 | 网页登录回调兼容 authCodeInfo | 94f45ee |
 
 ## 逐版本详情
 
@@ -152,7 +153,9 @@ $b = [IO.File]::ReadAllBytes("dist/dsh-connect-trae-4.19.10-r5.tgz")
 
 **产物**：`dist/dsh-connect-trae-4.19.10-r6.tgz`，sha256 `99da167e75c1c16e38738e9201fe24063bf2617517394566063e3b79fe1e6aee`。
 
-## 本地补丁：网页登录回调 authCodeInfo（2026-12-09，未打包）
+## 4.19.10-r7（2026-12-09）
+
+**基线**：dsh-connect-trae 4.19.10（r6 之上追加）
 
 标记：`authCodeInfo-20261209`
 
@@ -176,3 +179,5 @@ $b = [IO.File]::ReadAllBytes("dist/dsh-connect-trae-4.19.10-r5.tgz")
 **未验证**：拿 `AuthCode + CodeVerifier` 调 `/trae/api/v3/oauth/ExchangeToken` 是否被接受；若被拒，错误会变成 `ExchangeToken 失败（HTTP xxx）`。
 
 **重放脚本**：`codearts-credit-guard-20261119/fix-trae-authcode-callback.mjs`（幂等，插件升级覆盖 `lib/` 后重跑）。
+
+**产物**：`dist/dsh-connect-trae-4.19.10-r7.tgz`，sha256 `0d4fbc6988cb3a86515048f0d847a71f6c16aabaa60f8eae1296bc13c00b96d9`。

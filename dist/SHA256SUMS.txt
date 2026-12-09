@@ -9,3 +9,4 @@ d1c22c8c4e687c61610dcb8b57801c60ee431c17fd8e316dd234237f0fd9b899 *dsh-unlag-1.17
 0acde87db261769c24a84bdb3ddcaf6b7be2daf005f3f4ace1988e928b188b87 *dsh-connect-trae-4.18.5.tgz
 0acde87db261769c24a84bdb3ddcaf6b7be2daf005f3f4ace1988e928b188b87 *dsh-connect-trae-4.18.5-r3.tgz
 698ed6a2272d921557e02103a9f55f89b52bd5ac9b83d79dc9614a3bb79e8ca1 *dsh-connect-trae-4.18.5-r4.tgz
+0d4fbc6988cb3a86515048f0d847a71f6c16aabaa60f8eae1296bc13c00b96d9 *dsh-connect-trae-4.19.10-r7.tgz
