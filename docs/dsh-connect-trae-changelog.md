@@ -126,6 +126,7 @@ $b = [IO.File]::ReadAllBytes("dist/dsh-connect-trae-4.19.10-r5.tgz")
 | `officialAuth-20261205` | 官方 OAuth2 + PKCE 网页登录 |
 | `checkinBusyRetry-20261205` | 签到 9074 自动重试换设备号 |
 | `manualCheckinRound-20261205` | 手动签到每次点击递增 round |
+| `authCodeInfo-20261209` | 网页登录回调解析 authCodeInfo.AuthCode |
 
 ## 已知限制
 - 9074 是上游活动限流，不能保证 100% 一次成功；r5 通过每次点击换新设备号尽量规避「同号当天一直拒」。
@@ -150,3 +151,28 @@ $b = [IO.File]::ReadAllBytes("dist/dsh-connect-trae-4.19.10-r5.tgz")
 **验证**：`node --check` 通过；对真实代码切片跑四场景单测（all-claimed 排次日且 idle；has-failed 保持短重试；disabled 完全不跑；no-accounts 排次日）。
 
 **产物**：`dist/dsh-connect-trae-4.19.10-r6.tgz`，sha256 `99da167e75c1c16e38738e9201fe24063bf2617517394566063e3b79fe1e6aee`。
+
+## 本地补丁：网页登录回调 authCodeInfo（2026-12-09，未打包）
+
+标记：`authCodeInfo-20261209`
+
+**现象**：点「网页登录」走完 Trae 授权页后，回调页显示「授权页没有返回 code」，账号没有导入。
+
+**根因**：Trae 授权回调带的是 `authCodeInfo`（JSON：`{"AuthCode":"…","ExpireAt":…,"ExpireDuration":600000}`），旧回调只读 `code` / `auth_code`，取值恒为空，于是命中 `code === ""` 分支。
+
+**改动**（`lib/index.js`，3 处）：
+
+1. 新增 `traeAuthorizationCode(url)`：依次取 `code` → `auth_code` → `authCodeInfo.AuthCode` / `authCode` / `code`，`authCodeInfo` 非 JSON 时把原值当授权码。
+2. `state` 兼容回调里的驼峰 `loginTraceID`。
+3. 多个未完成登录会话时取最近发起的一个（原逻辑要求恰好 1 个；回调的 `loginTraceID` 由上游生成 `trae_…`，与我们发出的 `login_trace_id` 不一致，实际全靠这条兜底）。
+
+**验证**：
+
+- `node --check lib/index.js` 通过。
+- 用真实回调 URL 跑 `traeAuthorizationCode`，取到 `AuthCode`（PASS）；同一 URL 用旧逻辑取到空串，复现了缺陷。
+- 热重载 `unlag_refresh` 返回 `status=done, rebuild=safe, page=not-reloaded`，补丁标记仍在。
+- 注意：热重载后 57059 仍处于 LISTEN（旧回调 server 未显式关闭），是否已由新模块接管未验证；以重新登录的实际结果为准。
+
+**未验证**：拿 `AuthCode + CodeVerifier` 调 `/trae/api/v3/oauth/ExchangeToken` 是否被接受；若被拒，错误会变成 `ExchangeToken 失败（HTTP xxx）`。
+
+**重放脚本**：`codearts-credit-guard-20261119/fix-trae-authcode-callback.mjs`（幂等，插件升级覆盖 `lib/` 后重跑）。
